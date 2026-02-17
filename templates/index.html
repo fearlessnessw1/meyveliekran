@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankara Liseleri - Başkentin Yeşil Işığı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+            color: #2c3e50; 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+        h1, h2 { font-family: 'Playfair Display', serif; }
+        header { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        header::before {
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23fff" opacity="0.5"/></svg>') repeat; 
+            animation: leafFloat 20s linear infinite;
+        }
+        @keyframes leafFloat { 0% { transform: translate(0, 0); } 100% { transform: translate(100px, 100px); } }
+        .particles { 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            pointer-events: none; 
+            z-index: 1; 
+        }
+        .particle { 
+            position: absolute; 
+            width: 8px; height: 8px; 
+            background: #4facfe; 
+            border-radius: 50%; 
+            opacity: 0.6; 
+            animation: bloom 15s infinite ease-in-out;
+        }
+        @keyframes bloom { 
+            0%, 100% { transform: scale(0) translateY(0); opacity: 0; } 
+            50% { transform: scale(1) translateY(-50px); opacity: 0.6; } 
+        }
+        h1 { 
+            font-size: 6rem; 
+            z-index: 2; 
+            color: #fff; 
+            text-shadow: 0 0 20px #4facfe; 
+            animation: wave 3s ease-in-out infinite;
+        }
+        @keyframes wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        p.hero { font-size: 2rem; z-index: 2; margin: 2rem 0; animation: fadeInUp 2s ease-out 0.5s both; color: #fff; }
+        .cta-btn { 
+            padding: 25px 60px; 
+            background: linear-gradient(45deg, #4facfe, #00f2fe); 
+            border: none; 
+            border-radius: 60px; 
+            color: #fff; 
+            font-size: 1.8rem; 
+            cursor: pointer; 
+            transition: all 0.6s ease; 
+            z-index: 2; 
+            box-shadow: 0 10px 30px rgba(79,172,254,0.4); 
+            animation: ripple 2s infinite;
+        }
+        .cta-btn:hover { transform: scale(1.1); box-shadow: 0 20px 40px rgba(79,172,254,0.6); }
+        @keyframes ripple { 0%, 100% { box-shadow: 0 10px 30px rgba(79,172,254,0.4); } 50% { box-shadow: 0 20px 40px rgba(79,172,254,0.6); } }
+        section { padding: 120px 20px; max-width: 1400px; margin: 0 auto; }
+        .school-section { 
+            background: rgba(255,255,255,0.9); 
+            backdrop-filter: blur(15px); 
+            border-radius: 40px; 
+            margin: 80px 0; 
+            overflow: hidden; 
+            box-shadow: 0 20px 60px rgba(79,172,254,0.3); 
+            opacity: 0; 
+            transform: translateY(80px); 
+            transition: all 1.5s ease;
+        }
+        .school-section.visible { opacity: 1; transform: translateY(0); }
+        .school-hero { height: 600px; overflow: hidden; position: relative; }
+        .school-hero img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; }
+        .school-hero:hover img { transform: scale(1.2); }
+        .school-content { padding: 5rem; }
+        .school-content h2 { 
+            font-size: 4.5rem; 
+            text-align: center; 
+            margin-bottom: 3rem; 
+            color: #2c3e50; 
+            animation: bloomText 3s ease-in-out infinite;
+        }
+        @keyframes bloomText { 0%, 100% { text-shadow: 0 0 10px #4facfe; } 50% { text-shadow: 0 0 20px #4facfe; } }
+        .school-content p { font-size: 1.3rem; margin-bottom: 2.5rem; text-align: justify; color: #34495e; }
+        .alumni-story { 
+            background: rgba(79,172,254,0.1); 
+            padding: 3rem; 
+            border-radius: 25px; 
+            margin: 3rem 0; 
+            font-style: italic; 
+            border-left: 8px solid #4facfe; 
+            box-shadow: 0 15px 40px rgba(79,172,254,0.2);
+        }
+        .features { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 3rem; 
+            margin: 4rem 0; 
+        }
+        .feature { 
+            background: rgba(255,255,255,0.8); 
+            padding: 3rem; 
+            border-radius: 25px; 
+            text-align: center; 
+            transition: all 0.8s ease; 
+            opacity: 0; 
+            transform: translateY(50px);
+            box-shadow: 0 15px 40px rgba(79,172,254,0.2);
+        }
+        .feature.visible { opacity: 1; transform: translateY(0); }
+        .feature:hover { transform: translateY(-25px) scale(1.08); box-shadow: 0 25px 60px rgba(79,172,254,0.4); }
+        .feature i { font-size: 4rem; margin-bottom: 1.5rem; color: #4facfe; }
+        .more-btn { 
+            display: block; 
+            margin: 4rem auto; 
+            padding: 20px 50px; 
+            background: linear-gradient(45deg, #4facfe, #00f2fe); 
+            color: #fff; 
+            border: none; 
+            border-radius: 60px; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            transition: all 0.6s ease; 
+            box-shadow: 0 10px 30px rgba(79,172,254,0.4);
+        }
+        .more-btn:hover { transform: scale(1.1); box-shadow: 0 20px 50px rgba(79,172,254,0.6); }
+        .details { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            background: rgba(79,172,254,0.1); 
+            padding: 0 4rem; 
+            border-radius: 30px; 
+        }
+        .details.open { max-height: 3000px; padding: 4rem; }
+        .extra-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 3rem; margin-top: 3rem; }
+        .photo-frame { 
+            position: relative; overflow: hidden; border-radius: 30px; box-shadow: 0 20px 50px rgba(79,172,254,0.3); 
+            border: 4px solid rgba(79,172,254,0.2); transition: all 0.8s ease; opacity: 0; 
+        }
+        .photo-frame.visible { opacity: 1; }
+        .photo-frame:hover { transform: scale(1.08); border-color: #4facfe; box-shadow: 0 0 50px rgba(79,172,254,0.8); }
+        .photo-frame img { width: 100%; height: 400px; object-fit: cover; transition: transform 1s ease; }
+        .photo-frame:hover img { transform: scale(1.15); }
+        footer { background: rgba(44,62,80,0.9); text-align: center; padding: 5rem; font-size: 1.2rem; }
+        .loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1e3c72; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.8s ease; }
+        .spinner { width: 100px; height: 100px; border: 12px solid rgba(255,255,255,0.3); border-top: 12px solid #4facfe; border-radius: 50%; animation: spin 1.2s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 768px) { h1 { font-size: 4rem; } p.hero { font-size: 1.5rem; } .school-hero { height: 400px; } .extra-photos { grid-template-columns: 1fr; } .photo-frame img { height: 300px; } }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading"><div class="spinner"></div></div>
+
+    <header>
+        <div class="particles" id="particles"></div>
+        <h1>Ankara Liseleri</h1>
+        <p class="hero">Başkentin yeşil ışığı altında, geleceğin liderleri burada parlıyor – keşfet ve ilham al!</p>
+        <button class="cta-btn" onclick="scrollToSection('schools')">Keşfe Başla</button>
+    </header>
+
+    <div id="schools"></div>
+
+    <section class="school-section">
+        <div class="school-hero">
+            <img src="{{ url_for('static', filename='images/fen_main.jpg') }}" alt="Ankara Fen Lisesi" loading="lazy">
+        </div>
+        <div class="school-content">
+            <h2>Ankara Fen Lisesi</h2>
+            <p>Türkiye'nin ilk fen lisesi olarak 1964 yılında ODTÜ kampüsü içinde kuruldu. Doğa ile iç içe ormanlık alanda eğitim veriyor. Fen ve matematik odaklı derin program, üç yabancı dil seçeneği (İngilizce, Fransızca, Almanca). YKS'de yıllardır ilk 10'da, TÜBİTAK proje yarışmalarında ve uluslararası olimpiyatlarda madalya koleksiyonu yapıyor. Robotik kulübü, astronomi gözlemleri, çevre projeleri gibi etkinliklerle dolu bir okul hayatı sunuyor. Yatılı pansiyonu sayesinde Türkiye'nin her yerinden gelen yetenekli öğrenciler bir araya geliyor. Sloganları "Örneğiz, Önderiz, Hep BİRİZ" tam da bu ruhu yansıtıyor. Okul, ODTÜ'nün yeşil kollarında, bilim tutkusuyla dolu bir aile gibi. İlk mezunlar 1967'de yola çıkmış, bugün hâlâ zirvede. Her yıl TÜBİTAK'ta bölge birincilikleri, YKS'de ilk 100'lerde birden fazla isim – geleceğin bilim insanları burada doğuyor.</p>
+            <div class="alumni-story">
+                <strong>Mezun Hikayesi:</strong> "Gece laboratuvarda proje peşinde koştuğumuz günler, ormanda yürüyüşler... Bu okul bana sadece diploma değil, bir vizyon verdi. Bronz madalya kazandığım olimpiyat, hayatımın dönüm noktasıydı." – 2020 Mezunu
+            </div>
+            <div class="features">
+                <div class="feature"><i class="fas fa-trophy"></i><h3>Olimpiyat Madalyaları</h3></div>
+                <div class="feature"><i class="fas fa-tree"></i><h3>Yeşil Kampüs</h3></div>
+                <div class="feature"><i class="fas fa-globe"></i><h3>3 Yabancı Dil</h3></div>
+                <div class="feature"><i class="fas fa-home"></i><h3>Yatılı Pansiyon</h3></div>
+            </div>
+            <button class="more-btn" onclick="toggleDetails('details1')">Daha Fazla Keşfet</button>
+            <div class="details" id="details1">
+                <h3>Başarılar ve Etkinlikler</h3>
+                <div class="extra-photos">
+                    <div class="photo-frame"><img src="{{ url_for('static', filename='images/fen_lab.jpg') }}" alt="Laboratuvar" loading="lazy"></div>
+                    <div class="photo-frame"><img src="{{ url_for('static', filename='images/fen_kampus.jpg') }}" alt="Kampüs" loading="lazy"></div>
+                </div>
+                <p>2025 TÜBİTAK Değerler Eğitimi projesi bölge ikinciliği, uluslararası biyoloji olimpiyatı bronz madalya, YKS ilk 100'de 10+ öğrenci, astronomi kulübü gece gözlemleri, robotik takımı TEKNOFEST finalistleri, çevre projeleriyle ödül. Okul, ODTÜ'nün rüzgarlı yollarında, bilim aşkıyla yanıp tutuşan bir aile. Her yıl piknikler, yürüyüşler, üç dilde etkinlikler – burası sadece ders değil, hayat dersi veriyor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="school-section">
+        <div class="school-hero">
+            <img src="{{ url_for('static', filename='images/aselsan_main.jpg') }}" alt="ASELSAN Mesleki ve Teknik Anadolu Lisesi" loading="lazy">
+        </div>
+        <div class="school-content">
+            <h2>ASELSAN Mesleki ve Teknik Anadolu Lisesi</h2>
+            <p>ASELSAN ile Millî Eğitim Bakanlığı işbirliğinde 2019 yılında kurulan okul, savunma sanayii odaklı mesleki eğitim veriyor. Elektrik-Elektronik Teknolojisi, Makine ve Tasarım Teknolojisi, Bilişim Teknolojileri gibi alanlarda uzmanlaşma imkânı sunuyor. Öğrenciler ASELSAN'ın gerçek projelerinde staj yapıyor, son teknoloji laboratuvarlarda çalışıyor. YKS'de yüksek başarı oranı, mezunlar doğrudan ASELSAN'da istihdam edilebiliyor. Robotik, drone, siber güvenlik gibi kulüpler çok aktif. ASELSAN'ın desteklediği burslar, yurt dışı eğitim fırsatları ve mentorluk programları var. "Geleceğin savunma mühendisleri burada yetişiyor" sloganıyla hareket ediyor. Okul, Ankara'nın teknolojik kalbindeki modern binasında, Türkiye'nin savunma gücüne katkı sunan bir kurum. Her yıl TEKNOFEST'te dereceler, siber güvenlik yarışmalarında başarılar – burası hayalleri savunma sanayiine dönüştüren bir yer.</p>
+            <div class="alumni-story">
+                <strong>Mezun Hikayesi:</strong> "Okulda yaptığım drone projesi ASELSAN'da işe girmemi sağladı. Öğretmenlerim mentor gibiydi, hayallerim gerçek oldu – bu okul bir fırsat kapısı." – 2023 Mezunu
+            </div>
+            <div class="features">
+                <div class="feature"><i class="fas fa-microchip"></i><h3>Savunma Sanayii Odaklı</h3></div>
+                <div class="feature"><i class="fas fa-robot"></i><h3>Robotik ve Drone</h3></div>
+                <div class="feature"><i class="fas fa-shield-alt"></i><h3>ASELSAN Stajı</h3></div>
+                <div class="feature"><i class="fas fa-briefcase"></i><h3>İstihdam Garantisi</h3></div>
+            </div>
+            <button class="more-btn" onclick="toggleDetails('details2')">Daha Fazla Keşfet</button>
+            <div class="details" id="details2">
+                <h3>Başarılar ve Etkinlikler</h3>
+                <div class="extra-photos">
+                    <div class="photo-frame"><img src="{{ url_for('static', filename='images/aselsan_lab.jpg') }}" alt="Laboratuvar" loading="lazy"></div>
+                    <div class="photo-frame"><img src="{{ url_for('static', filename='images/aselsan_etkinlik.jpg') }}" alt="Proje Etkinliği" loading="lazy"></div>
+                </div>
+                <p>ASELSAN projelerinde staj imkânı, TEKNOFEST dereceleri, mezunların %80'i ASELSAN'da istihdam, siber güvenlik yarışmaları başarıları, robotik kulübü ulusal ödüller. Okul, savunma sanayiine nitelikli eleman yetiştirme misyonuyla, her yıl mentorluk seminerleri, yurt dışı eğitim programları, burs fırsatları düzenliyor. Burası, Ankara'nın teknolojik kalbindeki bir fırsat merkezi – geleceğin mühendisleri burada kodlanıyor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="school-section">
+        <div class="school-hero">
+            <img src="{{ url_for('static', filename='images/ataturk_main.jpg') }}" alt="Atatürk Anadolu Lisesi" loading="lazy">
+        </div>
+        <div class="school-content">
+            <h2>Atatürk Anadolu Lisesi (Yenimahalle)</h2>
+            <p>Dengeli eğitim anlayışıyla tanınan okul, akademik başarının yanı sıra münazara, tiyatro ve spor alanlarında çok güçlü. Öğrenci dergileri "Ada" ve "Anka" ile edebiyat canlı. Basketbol takımı bölge şampiyonu, münazara takımı Türkiye finallerinde derece yapıyor. Sosyal sorumluluk projeleriyle de öne çıkıyor. İki yabancı dil eğitimi ve zengin kulüp hayatı sunuyor. Atatürk ilke ve devrimlerini benimseyen, demokratik ve yenilikçi nesiller yetiştirme misyonuyla çalışıyor. eTwinning projeleriyle uluslararası bağlantılar kuruyor, ağaç dikme ve yardım kermesleri gibi etkinlikler düzenliyor. Burası, Ankara'nın kalbindeki bir eğitim yuvası – her yıl münazara şampiyonlukları, tiyatro festivalleri, spor turnuvaları ile dolu.</p>
+            <div class="alumni-story">
+                <strong>Mezun Hikayesi:</strong> "Basketbol finalinde tribünler inlerken, takım arkadaşlarımla zaferi kutladık. Bu okul bana sadece diploma değil, cesaret ve dostluk verdi – ODTÜ'ye geçiş yolum buradan açıldı." – 2024 Mezunu
+            </div>
+            <div class="features">
+                <div class="feature"><i class="fas fa-microphone"></i><h3>Münazara Şampiyonlukları</h3></div>
+                <div class="feature"><i class="fas fa-theater-masks"></i><h3>Tiyatro Kulübü</h3></div>
+                <div class="feature"><i class="fas fa-basketball-ball"></i><h3>Spor Başarıları</h3></div>
+                <div class="feature"><i class="fas fa-book"></i><h3>Öğrenci Dergileri</h3></div>
+            </div>
+            <button class="more-btn" onclick="toggleDetails('details3')">Daha Fazla Keşfet</button>
+            <div class="details" id="details3">
+                <h3>Başarılar ve Etkinlikler</h3>
+                <div class="extra-photos">
+                    <div class="photo-frame"><img src="{{ url_for('static', filename='images/ataturk_tiyatro.jpg') }}" alt="Tiyatro Sahnesi" loading="lazy"></div>
+                    <div class="photo-frame"><img src="{{ url_for('static', filename='images/ataturk_spor.jpg') }}" alt="Spor Etkinliği" loading="lazy"></div>
+                </div>
+                <p>Münazara Türkiye finalleri dereceleri, tiyatro festival ödülleri, basketbol bölge şampiyonluğu, "Ada" ve "Anka" dergileriyle öğrenci yayıncılığı, eTwinning Hırvatistan ve İtalya projeleri, sosyal sorumluluk etkinlikleri (ağaç dikme, Gazze kermesi). Okul, Atatürk ilkelerini rehber edinerek, bilim-sanat-spor üçgeninde gençleri yoğuruyor – her yıl üniversite tanıtım günleri, kariyer seminerleri, münazara turnuvaları ile dolu bir takvim. Burası, Ankara'nın kalbindeki bir umut yuvası – mezunlar ODTÜ, Hacettepe gibi üniversitelere yüksek geçişle yol alıyor.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Ankara Liseleri Tanıtım Sitesi – Başkentin yeşil ışığı altında, geleceğin parlıyor!</p>
+    </footer>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('loading').style.opacity = '0';
+            setTimeout(() => document.getElementById('loading').style.display = 'none', 800);
+        }, 3000);
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 12 + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.school-section, .feature, .photo-frame').forEach(el => observer.observe(el));
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleDetails(id) {
+            document.getElementById(id).classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
